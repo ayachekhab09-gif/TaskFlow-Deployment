@@ -26,7 +26,8 @@ jobs:
           pip install pytest httpx
 
 - name: Run unit tests
-     run: PYTHONPATH=. pytest -v
-
+        run: python -m pytest -v
+        env:
+          PYTHONPATH: ${{ github.workspace }}
       - name: Build Docker image
         run: docker build -t taskflow-api:ci .
