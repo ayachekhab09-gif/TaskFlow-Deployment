@@ -25,10 +25,8 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install pytest httpx
 
-     - name: Run unit tests
-     env:
-       PYTHONPATH: .
-     run: python -m pytest -v
+- name: Run unit tests
+     run: PYTHONPATH=. pytest -v
 
       - name: Build Docker image
         run: docker build -t taskflow-api:ci .
